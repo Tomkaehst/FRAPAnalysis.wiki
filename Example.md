@@ -1,2 +1,9 @@
 Let's suppose you made some FRAP measurements of EGFP in the nucleus and the cytoplasm. You've stored each experiment in a seperate folder and already exported a .csv-file containing the informations of the ROI for the measurement, background and a reference ROI (for correction of observational photobleaching).
-...
+The path to the folders of the individual experiments is stored in the varibale "path" directly at the beginning of "###### START". It should look something like this:
+path = "path/to/your/folder/FRAP-Experimente/eGFP/EGFP_25_07_2017/"
+In this path each folder should have a name that can be iterated somehow. In my case I named them 1, 2, 3, 4, ...
+These folder now have to contain the CSV-files of your measurement, preferably an uniform name like "test.csv". You give that file name to the "file_name" variable directly after the "path" variable. The script will put together the individual file paths and loads the CSV files into the R environment.
+We want to evaluate the FRAP measurements of the nucleus, which corresponding ROI data are stored in the second column of each CSV file (the first column should contain the time). That's what you need to put in the next variable "colMeas" (for column of measurement). The variables colBack and colFade get the columns of the background ROI and the reference ROI. In my case the background data are stored in the fourth and the reference ROI data are stored in the fifth column.
+With the variable "preInterVal" you can define the section of the preblaeching interval, that you want to use to normalize your data. In "postInterval" you need to define the ITERATION of your FRAP measurement, where your post bleaching interval starts. If you defined 20 preblaeching and 2 bleaching iterations, the input of "postInterval" would be 23 for example.
+The last step is to give your evaluation an according name. For this example it would be "EGFP_ncl".
+
